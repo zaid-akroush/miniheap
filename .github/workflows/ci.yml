@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build + run test suite
+        run: make test
+      - name: Build + run test suite under ASan/UBSan
+        run: make test-asan
+      - name: Build benchmark
+        run: make bench
+      - name: Build LD_PRELOAD shim
+        run: make shim
+      - name: Smoke-test the shim against a real binary
+        run: LD_PRELOAD=./build/libminiheap.so /bin/echo "preloaded allocator works"
