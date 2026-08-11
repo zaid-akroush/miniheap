@@ -1,4 +1,4 @@
-# miniheap
+# Miniheap
 
 [![CI](https://github.com/zaid-akroush/miniheap/actions/workflows/ci.yml/badge.svg)](https://github.com/zaid-akroush/miniheap/actions/workflows/ci.yml)
 ![C](https://img.shields.io/badge/C-11-blue)
